@@ -1,15 +1,18 @@
-"""Download and load the Our World in Data energy dataset."""
+"""Download and load the Our World in Data energy and CO2 datasets."""
 
 from pathlib import Path
 
 import pandas as pd
 
-DATA_URL = "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
-DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "owid-energy-data.csv"
+ENERGY_URL = "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+CO2_URL = "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+ENERGY_PATH = DATA_DIR / "owid-energy-data.csv"
+CO2_PATH = DATA_DIR / "owid-co2-data.csv"
 
 
-def download_data(url: str = DATA_URL, path: Path = DATA_PATH) -> Path:
-    """Download the dataset from the web and save it locally.
+def download_data(url: str, path: Path) -> Path:
+    """Download a CSV file from the web and save it locally.
 
     Args:
         url: Address of the CSV file.
@@ -30,11 +33,12 @@ def download_data(url: str = DATA_URL, path: Path = DATA_PATH) -> Path:
     return path
 
 
-def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
-    """Load the dataset into a DataFrame, downloading it if it is missing.
+def load_data(url: str, path: Path) -> pd.DataFrame:
+    """Load a CSV into a DataFrame, downloading it first if it is missing.
 
     Args:
-        path: Location of the CSV file.
+        url: Address used to download the file if it is not on disk.
+        path: Location of the local CSV file.
 
     Returns:
         A DataFrame with one row per country and year.
@@ -43,14 +47,23 @@ def load_data(path: Path = DATA_PATH) -> pd.DataFrame:
         ValueError: If the file exists but cannot be read as a CSV.
     """
     if not path.exists():
-        download_data(path=path)
+        download_data(url, path)
     try:
         return pd.read_csv(path)
     except (pd.errors.ParserError, pd.errors.EmptyDataError) as error:
         raise ValueError(f"File {path} is not a valid CSV") from error
 
 
+def load_energy_data() -> pd.DataFrame:
+    """Load the OWID energy dataset (energy mix, GDP, population)."""
+    return load_data(ENERGY_URL, ENERGY_PATH)
+
+
+def load_co2_data() -> pd.DataFrame:
+    """Load the OWID CO2 dataset (total and per-capita CO2 emissions)."""
+    return load_data(CO2_URL, CO2_PATH)
+
+
 if __name__ == "__main__":
-    data = load_data()
-    print(data.shape)
-    print(list(data.columns))
+    print(load_energy_data().shape)
+    print(load_co2_data().shape)
