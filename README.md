@@ -73,3 +73,9 @@ Open the notebook:
 - `co2` is annual total CO2 emissions, excluding land-use change (Global Carbon Project, processed by Our World in Data).
 - Emissions are territorial: they cover emissions produced within a country's borders, not those embodied in imported goods.
 - International aviation and shipping are not attributed to individual countries.
+
+## Notes on the emissions data
+
+- `co2` is annual total CO2 emissions, excluding land-use change (Global Carbon Project, processed by Our World in Data).
+- Emissions are territorial: they cover emissions produced within a country's borders, not those embodied in imported goods.
+- International aviation and shipping are not attributed to individual countries.
