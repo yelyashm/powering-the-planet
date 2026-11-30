@@ -67,3 +67,9 @@ Open the notebook:
 - Correlation does not imply causation.
 - The GDP series ends in 2022, so the latest years are not used in the GDP analysis.
 - Emissions are territorial: CO2 emitted for imported goods is attributed to the producing country.
+
+## Notes on the emissions data
+
+- `co2` is annual total CO2 emissions, excluding land-use change (Global Carbon Project, processed by Our World in Data).
+- Emissions are territorial: they cover emissions produced within a country's borders, not those embodied in imported goods.
+- International aviation and shipping are not attributed to individual countries.
