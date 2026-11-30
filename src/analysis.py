@@ -20,7 +20,8 @@ def energy_mix(df: pd.DataFrame, country: str) -> pd.DataFrame:
 
     Returns:
         A DataFrame indexed by year, one column per energy source
-        (percent of primary energy). Missing values are set to 0.
+        (percent of primary energy). Years with no data at all are dropped;
+        other missing values are set to 0.
 
     Raises:
         ValueError: If the country is not in the data.
@@ -28,7 +29,7 @@ def energy_mix(df: pd.DataFrame, country: str) -> pd.DataFrame:
     subset = df[df["country"] == country].set_index("year")
     if subset.empty:
         raise ValueError(f"Country not found: {country}")
-    return subset[MIX_COLUMNS].fillna(0)
+    return subset[MIX_COLUMNS].dropna(how="all").fillna(0)
 
 
 def emissions_gdp_correlation(df: pd.DataFrame, year: int = 2019):
