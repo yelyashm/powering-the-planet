@@ -21,9 +21,9 @@ def plot_energy_mix(mix: pd.DataFrame, country: str, path: Path) -> None:
     ax.set_title(f"Energy mix of {country}")
     ax.set_xlabel("Year")
     ax.set_ylabel("Share of primary energy (%)")
-    ax.legend(loc="upper left", ncol=2)
+    ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5))
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -48,7 +48,7 @@ def plot_emissions_vs_gdp(df: pd.DataFrame, year: int, path: Path) -> None:
     ax.set_xlabel("GDP per capita (log scale)")
     ax.set_ylabel("CO2 per capita, tonnes (log scale)")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -66,5 +66,5 @@ def plot_decoupling(result: pd.DataFrame, path: Path, top: int = 10) -> None:
     ax.set_title("Countries with growing GDP and falling CO2 emissions")
     ax.set_xlabel("Change in total CO2 emissions (%)")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
